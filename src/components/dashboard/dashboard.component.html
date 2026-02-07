@@ -1,0 +1,29 @@
+<div class="space-y-6">
+  <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">MyVitals</h1>
+      <p class="text-slate-500 mt-1">Your personal health command center.</p>
+    </div>
+    @if (familyMembers().length > 0) {
+      <app-profile-switcher 
+        [members]="familyMembers()" 
+        [selectedMemberId]="selectedMemberId()"
+        (profileChanged)="handleProfileChange($event)" />
+    }
+  </header>
+
+  @if (selectedMember(); as member) {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2">
+        <app-vitals-tracker [member]="member" />
+      </div>
+      <div>
+        <app-vitals-chart [member]="member" />
+      </div>
+    </div>
+  } @else {
+    <div class="text-center py-12">
+      <p class="text-slate-500">Select a family member to view their health dashboard.</p>
+    </div>
+  }
+</div>

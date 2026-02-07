@@ -1,0 +1,12 @@
+<div class="bg-white rounded-xl shadow-md p-6 h-full">
+  <h2 class="text-xl font-bold text-slate-800 mb-4">Weight Trend</h2>
+  @if (member().vitals.filter(v => v.weightKg).length > 1) {
+    <div class="relative h-64 sm:h-full min-h-[250px]">
+      <canvas #chartCanvas></canvas>
+    </div>
+  } @else {
+    <div class="flex items-center justify-center h-64 sm:h-full min-h-[250px] bg-slate-50 rounded-lg">
+      <p class="text-slate-500 text-center px-4">Not enough data to show a trend. <br>Log at least two weight entries.</p>
+    </div>
+  }
+</div>

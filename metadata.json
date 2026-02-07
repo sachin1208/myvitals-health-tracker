@@ -1,0 +1,5 @@
+{
+  "name": "MyVitals Health Tracker",
+  "description": "A personal health command center to track vitals, manage medicines, and store medical reports for you and your family.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,14 @@
+<div>
+  <label for="profile-select" class="block text-sm font-medium text-slate-700">Viewing Profile</label>
+  <select 
+    id="profile-select" 
+    name="profile"
+    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm"
+    (change)="onSelectionChange($event)">
+    @for (member of members(); track member.id) {
+      <option [value]="member.id" [selected]="member.id === selectedMemberId()">
+        {{ member.name }} ({{ member.relation }})
+      </option>
+    }
+  </select>
+</div>
